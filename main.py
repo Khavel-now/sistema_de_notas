@@ -18,4 +18,28 @@ for i in range(1, n + 1):
         else:
             print("Nota invalida, solo se aceptan notas que esten entre 0 y 20")
 
-print("\nNotas ingresadas:", notas)
+# funcion principal (calcular max, min y promedio)
+def calcular_notas(notas):
+    suma = 0
+    max_nota = notas[0]
+    min_nota = notas[0]
+    
+    for nota in notas:
+        suma += nota
+        if nota > max_nota:
+            max_nota = nota
+        if nota < min_nota:
+            min_nota = nota
+    
+    promedio = suma / len(notas)
+    return promedio, max_nota, min_nota
+
+
+# llamada a la funcion
+promedio, nota_max, nota_min = calcular_notas(notas)
+
+print("\n--- Reporte del salon ---")
+print(f"Notas ingresadas: {notas}")
+print(f"Promedio     : {promedio:.2f}")
+print(f"Nota maxima  : {nota_max}")
+print(f"Nota mínima  : {nota_min}")
