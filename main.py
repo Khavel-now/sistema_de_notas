@@ -65,3 +65,9 @@ print(f"Nota mínima  : {nota_min}")
 print()
 print(f"Aprobados    : {aprobados} ({porc_aprobados:.2f}%)")
 print(f"Desaprobados : {desaprobados} ({porc_desaprobados:.2f}%)\n")
+
+# alerta si casi todo el salon ya fue ya (mas del 75% desaprobado)
+if porc_desaprobados > 75:
+    print("\nALERTA! mas del 75% de todo el salon ha desaprobado!!")
+
+print("\nReporte generado exitosamente!!\n")
