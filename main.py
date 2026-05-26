@@ -4,9 +4,12 @@ print("-------------- SISTEMA DE GESTION DE NOTAS --------------")
 print("---------------------------------------------------------")
 
 # coomo primer paso, pedir la cantidad de notas
-n = int(input("\n¿Cuántas notas deseas ingresar? "))
+n = int(input("\n¿Cuántas notas deseas ingresar?\n\n"))
 
 notas = []
+
+# un print extra unicamente por estetica
+print("")
 
 # ingreso de notas (ahora si con validacion)
 for i in range(1, n + 1):
@@ -35,11 +38,30 @@ def calcular_notas(notas):
     return promedio, max_nota, min_nota
 
 
-# llamada a la funcion
-promedio, nota_max, nota_min = calcular_notas(notas)
+# funcion poor vlor (contar a los aprobados)
+def contar_aprobados(notas):
+    contador = 0
+    for nota in notas:
+        if nota >= 12:
+            contador += 1
+    return contador
 
-print("\n--- Reporte del salon ---")
+
+# ejecutando las funciones
+promedio, nota_max, nota_min = calcular_notas(notas)
+aprobados = contar_aprobados(notas)
+total = len(notas)
+desaprobados = total - aprobados
+
+porc_aprobados = (aprobados / total) * 100
+porc_desaprobados = (desaprobados / total) * 100
+
+# reporte final
+print("\n\n--- Reporte del salon ---\n")
 print(f"Notas ingresadas: {notas}")
 print(f"Promedio     : {promedio:.2f}")
-print(f"Nota maxima  : {nota_max}")
+print(f"Nota máxima  : {nota_max}")
 print(f"Nota mínima  : {nota_min}")
+print()
+print(f"Aprobados    : {aprobados} ({porc_aprobados:.2f}%)")
+print(f"Desaprobados : {desaprobados} ({porc_desaprobados:.2f}%)\n")
