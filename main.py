@@ -1,12 +1,29 @@
-# sistema de gestion de notitas v1
-print("---------------------------------------------------------")
+# sistema de gestion de notitas v5.2.0.1
+print("\n\n\n---------------------------------------------------------")
 print("-------------- SISTEMA DE GESTION DE NOTAS --------------")
 print("---------------------------------------------------------")
 
-# coomo primer paso, pedir la cantidad de notas
-n = int(input("\n¿Cuántas notas deseas ingresar?\n\n"))
-
 notas = []
+
+# como extra, pedir la cantidad de notas (con opción de cancelar para evitar el bug cuando la cantidad sea 0)
+while True:
+    entrada = input("\nCuantas notas deseas ingresar? (o escribe 'n' para cancelar)\n\n")
+    
+    if entrada == 'n':
+        print("\nOperacion cancelada por su majestad\n")
+        exit()
+    
+    try: #concepto adquiridos de foros en reddit
+        n = int(entrada)
+        if n < 0:
+            print("\nError: no se puede ingresar un numero negativo")
+            continue
+        if n == 0:
+            print("\nDebes ingresar al menos una nota")
+            continue
+        break
+    except ValueError: #por si algun valor no es adecuado
+        print("\nError: ingrese un numero entero valido o 'n' para cancelar")
 
 # un print extra unicamente por estetica
 print("")
